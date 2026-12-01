@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Brújula QR & Sorteo | Marvin Escobar</title>
+  <meta name="description" content="Gira la Brújula y desbloquea un descuento y tu Análisis Situacional gratuito de marca y funnel.">
+  <meta name="theme-color" content="#09062E">
+  <link rel="icon" type="image/svg+xml" href="assets/logos/favicon.svg">
+  <!-- Roc Grotesk (Adobe Fonts): pega aquí tu enlace de Typekit si lo tienes -->
+  <!-- <link rel="stylesheet" href="https://use.typekit.net/TU_CODIGO.css"> -->
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a class="sr-only" href="#main">Saltar al contenido</a>
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a href="index.html" class="brand-logo" aria-label="Marvin Escobar · Inicio">
+        <!-- LOGO ME.: sustituye assets/logos/logo-me-marca-blanco.svg por tu archivo final (.svg o .png transparente) -->
+        <img src="assets/logos/logo-me-marca-blanco.svg" alt="ME." width="46" height="32">
+        <span class="brand-logo-text"><span class="brand-name">Marvin Escobar</span><span class="brand-tagline-mini">Conectando Ideas con Propósito</span></span>
+      </a>
+      <nav aria-label="Principal"><ul class="nav-links" id="navLinks"><li><a href="index.html">Inicio</a></li><li><a href="sobre-mi.html">Sobre mí</a></li><li><a href="servicios.html">Servicios</a></li><li><a href="talleres.html">Talleres</a></li><li><a href="portafolio.html">Portafolio</a></li><li><a href="contacto.html">Contacto</a></li></ul></nav>
+      <div class="nav-cta-group">
+        <a href="sorteo.html" class="btn btn-ghost btn-sm">Beneficio QR</a>
+        <a href="contacto.html" class="btn btn-aura btn-sm">Agendar sesión <span class="arr">→</span></a>
+      </div>
+      <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú" aria-expanded="false">☰</button>
+    </div>
+  </header>
+  <main id="main">
+
+  <section class="hero-shell page-hero">
+    <div class="orb orb-a"></div><div class="orb orb-b"></div><svg class="aura-waves-svg" viewBox="0 0 1440 800" fill="none" preserveAspectRatio="none" aria-hidden="true"><path d="M-100 650 C 280 520, 480 180, 920 260 C 1220 315, 1340 80, 1540 40" stroke="url(#wg-qr)" stroke-width="1.2"/><path d="M-100 690 C 300 550, 500 210, 940 290 C 1240 345, 1360 110, 1540 70" stroke="url(#wg-qr)" stroke-width="1"/><path d="M-100 730 C 320 580, 520 240, 960 320 C 1260 375, 1380 140, 1540 100" stroke="url(#wg-qr)" stroke-width="0.9"/><path d="M-100 770 C 340 610, 540 270, 980 350 C 1280 405, 1400 170, 1540 130" stroke="url(#wg-qr)" stroke-width="0.8"/><defs><linearGradient id="wg-qr" x1="0" y1="0" x2="1440" y2="800" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#2639E8" stop-opacity="0.2"/><stop offset="50%" stop-color="#C7B9FF" stop-opacity="0.75"/><stop offset="100%" stop-color="#8E9BF5" stop-opacity="0.2"/></linearGradient></defs></svg>
+    <div class="container" style="position:relative;z-index:2;padding-top:70px;padding-bottom:84px">
+      <div style="max-width:820px;margin-bottom:44px">
+        <p class="crumbs"><a href="index.html">Inicio</a> / Brújula QR</p>
+        <span class="eyebrow-badge"><i></i>Activación exclusiva Tarjeta-Brújula QR</span>
+        <h1 style="font-size:clamp(2.4rem,5vw,4.2rem);margin-bottom:22px">Gira la Brújula y desbloquea tu <span class="hl">beneficio estratégico</span>.</h1>
+        <p class="hero-lead" style="margin-bottom:0">Al escanear el QR de la tarjeta o presentación accedes a un <strong>Análisis Situacional gratuito</strong> para tu marca u organización más un <strong>porcentaje de descuento preferencial</strong>.</p>
+      </div>
+      <div class="sorteo-wrapper">
+        <div class="wheel-stage">
+          <div class="wheel-container"><div class="wheel-pointer" aria-hidden="true"></div><canvas id="prizeCanvas" width="360" height="360" aria-label="Ruleta de beneficios"></canvas><div class="wheel-center-badge">ME.</div></div>
+          <p style="font-size:.85rem;color:var(--lavender);text-align:center">Todos los giros incluyen un <strong>Análisis Situacional de Marca y Funnel sin costo</strong>.</p>
+        </div>
+        <div class="sorteo-form-box">
+          <span class="kicker" style="color:var(--royal-blue)">Paso 1 · Registra tus datos</span>
+          <h2 style="font-size:1.7rem;color:var(--indigo-deep);margin:8px 0">Activa tu giro de bienvenida</h2>
+          <p style="font-size:.92rem;color:var(--text-muted);margin-bottom:22px">Completa tus datos para generar tu código de canje personalizado válido para consultoría, talleres de IA ética o identidad visual.</p>
+          <form id="sorteoForm">
+            <div class="form-group"><label for="participantName">Nombre y apellido *</label><input type="text" id="participantName" class="form-control" placeholder="Ej. Ana María Morales" required></div>
+            <div class="form-group"><label for="participantOrg">Empresa, ONG o proyecto</label><input type="text" id="participantOrg" class="form-control" placeholder="Ej. Fundación Impulso / Marca personal"></div>
+            <div class="form-group"><label for="participantEmail">Correo electrónico *</label><input type="email" id="participantEmail" class="form-control" placeholder="nombre@organizacion.com" required></div>
+            <button type="submit" id="spinBtn" class="btn btn-primary btn-block">✦ Girar Brújula y revelar beneficio <span class="arr">→</span></button>
+          </form>
+          <div id="prizeResultCard" class="prize-result-card" role="alert">
+            <span style="font-size:.78rem;text-transform:uppercase;letter-spacing:.08em;color:var(--lavender);font-weight:700">✓ Beneficio desbloqueado</span>
+            <h3 id="winnerTitle" style="font-size:1.35rem;margin-top:4px">¡Felicidades!</h3>
+            <p id="winnerPrizeName" style="font-size:1.15rem;font-weight:700;color:var(--lavender);margin:6px 0"></p>
+            <p id="winnerPrizeDetail" style="font-size:.88rem;color:rgba(255,255,255,.85)"></p>
+            <div class="voucher-code-box"><span id="voucherCode">ME26-ANALISIS-0000</span><button type="button" id="copyCodeBtn" class="btn btn-aura btn-sm">Copiar</button></div>
+            <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:14px">
+              <a id="claimWhatsappBtn" href="#" target="_blank" rel="noopener" class="btn btn-aura btn-sm" style="flex:1">Canjear por WhatsApp</a>
+              <a href="contacto.html" class="btn btn-ghost btn-sm" style="flex:1">Agendar en web</a></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec"><div class="container">
+    <div class="sec-head" data-reveal><span class="kicker">Valor incluido</span><h2 class="sec-title">¿Qué recibes en tu <span class='hl'>Análisis Situacional</span> gratuito?</h2><p class="sec-desc">Una sesión diagnóstica de 45 minutos, con enfoque analítico y humano, para detectar oportunidades inmediatas.</p></div>
+    <div class="grid-3">
+      <article class="card contour" data-reveal><span class="card-num">01</span><h3>Auditoría de coherencia visual</h3><p>Revisión de tu identidad actual, puntos de contacto y percepción de autoridad frente a tu público objetivo.</p></article>
+      <article class="card contour" data-reveal style="--d:.1s"><span class="card-num">02</span><h3>Mapa de conversión &amp; funnel</h3><p>Identificación de cuellos de botella entre tus redes (LinkedIn/Instagram) y el cierre de oportunidades.</p></article>
+      <article class="card contour" data-reveal style="--d:.2s"><span class="card-num">03</span><h3>Ruta rápida de IA &amp; agilidad</h3><p>Recomendaciones accionables para integrar IA ética y flujos ágiles SCRUM en tu equipo.</p></article>
+    </div></div></section>
+  <section class="sec sec--tight"><div class="container">
+      <div class="cta-band" data-reveal><h2>Ya tienes tu código: <span class='hl'>agenda tu sesión</span>.</h2>
+        <div style="display:flex;gap:12px;flex-wrap:wrap"><a href="contacto.html" class="btn btn-aura">Agendar con mi código <span class="arr">→</span></a></div></div>
+    </div></section>
+
+  </main>
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a href="index.html" class="brand-logo" style="margin-bottom:18px">
+            <img src="assets/logos/logo-me-blanco.svg" alt="Marvin Escobar · ME." width="230" height="77" style="width:230px;height:auto">
+          </a>
+          <p style="font-size:.92rem;color:var(--on-dark);max-width:340px">Estratega de Comunicación &amp; Innovación Digital. Pensamiento analítico, SCRUM e IA ética para construir marcas e iniciativas con impacto medible.</p>
+          <div class="social"><a href="#" aria-label="LinkedIn">in</a><a href="#" aria-label="Instagram">ig</a><a href="#" aria-label="YouTube">yt</a></div>
+        </div>
+        <div><h4>Explorar</h4><ul>
+          <li><a href="index.html">Inicio</a></li><li><a href="sobre-mi.html">Sobre mí</a></li><li><a href="servicios.html">Servicios</a></li>
+          <li><a href="talleres.html">Talleres</a></li><li><a href="portafolio.html">Portafolio</a></li><li><a href="sorteo.html">Brújula QR &amp; Sorteo</a></li></ul></div>
+        <div><h4>Pilares</h4><ul><li>Estrategia &amp; Funnel</li><li>Innovación &amp; IA Ética</li><li>Gestión Ágil SCRUM</li><li>Identidad &amp; Multimedia</li></ul></div>
+        <div><h4>Contacto</h4><ul><li>San Salvador, El Salvador</li><li>marvin@marvinescobar.com</li><li>+503 7845-2910</li>
+          <li><a href="contacto.html" style="color:var(--lavender);font-weight:600">Agendar consultoría →</a></li></ul></div>
+      </div>
+      <div class="footer-big" aria-hidden="true">ME.</div>
+      <div class="footer-bottom"><span>© 2026 Marvin Escobar · Todos los derechos reservados.</span><span><strong>CONECTANDO IDEAS CON PROPÓSITO</strong></span></div>
+    </div>
+  </footer>
+  <script src="js/main.js"></script>
+</body>
+</html>
