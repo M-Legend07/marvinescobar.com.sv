@@ -9,6 +9,12 @@ PAGINAS
   portafolio.html Filtros + visor (imagen, carrusel, MP4 local, YouTube/Vimeo) + kit de recursos
   sorteo.html     Brujula QR (ruleta) — apunta tu QR a https://tudominio.com/sorteo.html
   contacto.html   Formulario + FAQ
+  destacados.html Proyectos destacados, premios y apariciones
+
+ARCHIVOS NUEVOS
+  js/config.js    Redes sociales y contacto (un solo lugar)
+  js/asistente.js Asistente virtual (base de respuestas editable)
+  assets/proyectos, assets/destacados  Imágenes de la galería y de Destacados
 
 COMO SUSTITUIR TUS ACTIVOS (mismo nombre de archivo = cambio automatico)
   Logotipo ......... assets/logos/logo-me-marca-blanco.svg (header), logo-me-blanco.svg (footer), logo-me-oscuro.svg (fondos claros)
@@ -18,9 +24,11 @@ COMO SUSTITUIR TUS ACTIVOS (mismo nombre de archivo = cambio automatico)
   Aliados .......... assets/aliados/aliado-01..06.svg (logos monocromo blanco)
   Portafolio ....... assets/portafolio/*.svg (miniaturas); en portafolio.html cada proyecto es un <button class="work" data-...>
                      data-type: image | carousel (data-slides="a.jpg,b.jpg") | video (data-src="assets/video/x.mp4") | embed (data-src="https://www.youtube.com/embed/ID" o Vimeo player)
-  Descargables ..... assets/descargables/*.pdf (hoy son archivos de muestra)
+  Descargables ..... assets/descargables/*.pdf (PDF reales de muestra: checklist, cuadernillo y tablero SCRUM; reemplázalos por los tuyos con el mismo nombre)
 
-TEXTOS A COMPLETAR
+VIDEO: assets/video/presentacion-me.mp4 es una animación de marca de 14 s; sustitúyela por tu video final.
+
+TEXTOS A COMPLETAR (ver REVISAR.md para la lista completa)
   - sobre-mi.html: historia y linea de tiempo (entre corchetes).
   - Testimonios marcados "Ejemplo": reemplaza texto y quita la etiqueta <span class="ph-badge">.
   - Fechas de talleres: "Por confirmar" en talleres.html. Duraciones y temarios son propuestas editables.
