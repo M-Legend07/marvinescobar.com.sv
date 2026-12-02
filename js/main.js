@@ -26,15 +26,25 @@ function initMobileMenu() {
   const btn = $('#menuToggle');
   const nav = $('#navLinks');
   if (!btn || !nav) return;
-  btn.addEventListener('click', () => {
-    const open = nav.classList.toggle('open');
+  // Botones de acción dentro del menú móvil (en escritorio quedan ocultos por CSS)
+  const cta = $('.nav-cta-group');
+  if (cta && !$('.nav-cta-mobile', nav)) {
+    const li = document.createElement('li');
+    li.className = 'nav-cta-mobile';
+    li.innerHTML = cta.innerHTML;
+    nav.appendChild(li);
+  }
+  const setOpen = (open) => {
+    nav.classList.toggle('open', open);
     btn.textContent = open ? '✕' : '☰';
     btn.setAttribute('aria-expanded', open);
-    document.body.style.overflow = open ? 'hidden' : '';
-  });
-  $$('a', nav).forEach((a) => a.addEventListener('click', () => {
-    nav.classList.remove('open'); btn.textContent = '☰'; document.body.style.overflow = '';
-  }));
+    btn.setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú');
+    document.documentElement.classList.toggle('menu-open', open);
+  };
+  btn.addEventListener('click', () => setOpen(!nav.classList.contains('open')));
+  $$('a', nav).forEach((a) => a.addEventListener('click', () => setOpen(false)));
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setOpen(false); });
+  window.matchMedia('(min-width: 861px)').addEventListener('change', (e) => { if (e.matches) setOpen(false); });
 }
 
 /* 2. Aparición editorial al hacer scroll */
@@ -242,7 +252,7 @@ function initPrizeWheel() {
       ctx.save(); ctx.translate(cx, cy); ctx.rotate(angle + arc / 2);
       ctx.textAlign = 'right'; ctx.fillStyle = prizes[i].textColor;
       ctx.font = '700 16px "Space Grotesk", "Plus Jakarta Sans", sans-serif';
-      ctx.fillText(prizes[i].short, radius - 26, 6); ctx.restore();
+      ctx.fillText(prizes[i].short, radius - 26, 6, radius - 26 - 58); ctx.restore(); // maxWidth: el texto no pasa bajo el badge central
     }
   }
   drawWheel();
