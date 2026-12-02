@@ -609,3 +609,52 @@ button { font-family: inherit; }
   html, body { overflow-x: clip; }
 }
 html.menu-open { overflow: hidden; }
+
+/* ==========================================================================
+   AJUSTES MÓVIL v5 · pantallas pequeñas (320px) + asistente optimizado para celular
+   ========================================================================== */
+@media (max-width: 680px) {
+  /* Columnas de grid que se pueden encoger (evita desbordes en 320px) */
+  .hero-grid > *, .split > *, .news-card > *, .proy-row > *, .grid-2 > *, .grid-3 > *, .grid-4 > * { min-width: 0; }
+  .hero-grid, .proy-row, .proy-row.rev { grid-template-columns: minmax(0, 1fr); }
+  .news-card { padding: 36px 22px; }
+  .news-form { flex-wrap: wrap; }
+  .news-form input, .news-form .btn { max-width: 100%; }
+  .panel-light { overflow-wrap: anywhere; }
+  h1, h2, h3 { overflow-wrap: break-word; }
+  img, video, svg { max-width: 100%; }
+}
+/* Evita el zoom automático de iOS al enfocar campos de texto */
+@media (max-width: 860px) {
+  input, select, textarea, .form-control { font-size: 16px; }
+}
+
+/* Asistente en celular */
+.asist-fab, .asist-chips button, .asist-x { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+.asist-log { overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
+.asist-msg { overflow-wrap: anywhere; }
+.asist-msg a { padding: 2px 0; }
+@media (max-width: 680px) {
+  .asist { right: calc(14px + env(safe-area-inset-right)); bottom: calc(14px + env(safe-area-inset-bottom)); }
+  .asist-fab { width: 56px; height: 56px; padding: 0; justify-content: center; border-radius: 50%; font-size: 1.25rem; }
+  .asist-fab-ico { font-size: 1.35rem; line-height: 1; }
+  /* Panel tipo hoja inferior que ocupa casi toda la pantalla visible (y se ajusta al teclado) */
+  .asist.open { left: 0; right: 0; bottom: 0; top: auto; }
+  .asist-panel {
+    position: fixed; left: 0; right: 0; bottom: 0; top: auto; width: 100%;
+    height: var(--asist-h, 88dvh); max-height: 100dvh;
+    border-radius: 22px 22px 0 0; border-left: 0; border-right: 0; border-bottom: 0;
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  .asist-panel header { padding: 14px 16px; }
+  .asist-x { width: 40px; height: 40px; font-size: 1rem; }
+  .asist-msg { font-size: .95rem; max-width: 92%; }
+  .asist-chips button { font-size: .85rem; padding: 9px 14px; }
+  .asist-form input { font-size: 16px; padding: 12px 16px; }
+  .asist-form .btn { min-height: 44px; }
+  html.asist-lock, html.asist-lock body { overflow: hidden; }
+}
+@media (max-width: 680px) {
+  .proy-info .btn, .proy-info { max-width: 100%; box-sizing: border-box; }
+  .proy-info .btn { white-space: normal; }
+}
