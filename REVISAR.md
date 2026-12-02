@@ -21,3 +21,7 @@ Todo lo de abajo YA tiene contenido visible en el sitio, pero es propuesta o dat
 - **Destacados** (`destacados.html`, ya en el menú): proyectos destacados, premios y apariciones. Los dos primeros proyectos (Plan comunicacional Puerto de La Libertad, en desarrollo, e Identidad visual ME.) salen de tu información; confirma que quieres mostrarlos así. Los premios y apariciones son **ejemplos** marcados: sustitúyelos por reales. Imágenes en `assets/destacados/`.
 - **Galería de proyectos** (`portafolio.html`, sección al final, accesible desde el botón "Galería de proyectos ↓" de los filtros): imagen a un lado y explicación al otro, alternando lados. Imágenes en `assets/proyectos/` (hoy ilustraciones). Hay una plantilla comentada para copiar y añadir proyectos. Los 4 proyectos actuales son de muestra: reescribe su texto con tus datos reales.
 - **Asistente virtual** (botón "Pregúntame", abajo a la derecha): responde con información del sitio, sin APIs ni servidor. Si no sabe, ofrece escribirte por WhatsApp. Edita o añade respuestas en la lista `BASE` de `js/asistente.js`.
+
+## Novedades v5 · celular
+- Revisado en iPhone SE (320px), iPhone 13 y Pixel 7: sin desbordes horizontales en las 8 páginas.
+- **Asistente en celular**: botón redondo de 56 px (respeta la zona segura del iPhone), el panel se abre como hoja inferior, se ajusta al teclado, bloquea el scroll del fondo y usa letra de 16 px (evita el zoom automático de iOS). El campo no enfoca solo al abrir para que el teclado no tape la conversación.
